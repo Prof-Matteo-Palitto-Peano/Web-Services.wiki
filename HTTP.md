@@ -25,3 +25,47 @@ Propio per questa caratteristica che la connessione TCP/IP viene creata e distru
 
 ## HTTP is STATE-LESS
 Entrambi il Client che il Server non mantengono alcuna informazione della connessione tra loro avvenuta, e quindi se ci fosse una ulteriore connessione tra i due, sarebbe come se fosse la prima volta...
+
+## HTTP Request
+Web Browser --Request--> Web Server
+
+La **Richiesta** e' inoltrata dal Browser e indirizzata al Web Server
+
+La richiesta contiene 
+* l'identificazione della **risorsa**/documento mediante un formato chiamato URI (Uniform Resource Identifier)
+* Il tipo di richiesta (**Method**)
+
+<table class="alt">
+<tbody><tr>
+<th>Request METHOD</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><strong>GET</strong></td>
+<td>Asks to get the resource at the requested URL.</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Asks the server to accept the body info attached. It is like GET request with extra info sent with the request.</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Asks for only the header part of whatever a GET would return. Just like GET but with no body.</td>
+</tr>
+<tr>
+<td><strong>TRACE</strong></td>
+<td>Asks for the loopback of the request message, for testing or troubleshooting.</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Says to put the enclosed info (the body) at the requested URL.</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Says to delete the resource at the requested URL.</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>Asks for a list of the HTTP methods to which the thing at the request URL can respond</td>
+</tr>
+</tbody></table>
