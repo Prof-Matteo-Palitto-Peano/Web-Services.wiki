@@ -10,7 +10,9 @@ Le parole **chiave** sono messe in evidenza e quando cliccate il **client(Naviga
 ## HTTP is MEDIA independent
 Qualsisi sia il tipo di dato (testo, musica, video...) puo' essere trasferito tra i due computer a patto che entrambi lo possano gestire.
 
-## HTTP is CONNECTION-LESS (Web Client <-HTTP-> Web Server)
+## HTTP is CONNECTION-LESS 
+La connessione avviene tra un Client e un server **(Web Client <-HTTP-> Web Server)**
+
 Il Client viene chiamato **WEB Browser**, ovvero **Navigatore della ragnatela**, si connette al **WEB Server** mediante connessione TCP/IP e richiede un documento. Il Browser rimarra' quindi in attesa di risposta.
 
 Il **WEB Server** riceve la richiesta, la elabora, e invia la **risposta** al WEB Browser.
@@ -21,4 +23,5 @@ Se il Browser volesse richiedere una nuova pagina al server, dovrebbe re-iniziar
 
 Propio per questa caratteristica che la connessione TCP/IP viene creata e distrutta per il trasferimento di ogni documento, il protocollo HTTP viene detto CONNECTION-LESS.
 
-##
+## HTTP is STATE-LESS
+Entrambi il Client che il Server non mantengono alcuna informazione della connessione tra loro avvenuta, e quindi se ci fosse una ulteriore connessione tra i due, sarebbe come se fosse la prima volta...
