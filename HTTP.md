@@ -86,7 +86,7 @@ Con una richiesta di tipo GET e' possibile inviare dei dati al Server direttamen
 `GET/RegisterDao.jsp?name1=value1&name2=value2`
 ![Richiesta di tipo GET](https://static.javatpoint.com/servletpages/servletterminology/images/servlet-http-requests6.png)
 
-Caratteristiche delle Richieste GET
+**Caratteristiche delle Richieste GET**
 * Rimangono nella lista delle richieste effettuate dal Browser (history)
 * Puo' essere memorizzata come preferita nel Browser
 * La risposta del Server puo' essere mantenuta in memoria del Browser (Cached)
@@ -107,3 +107,9 @@ Le richieste POST potrebbero causare l'elaborazione del corpo come un subordinat
 Con una richiesta di tipo POST e' possibile inviare dei dati al Server nel corpo (body) della richiesta
 
 ![Richiesta di tipo POST](https://static.javatpoint.com/servletpages/servletterminology/images/servlet-http-requests7.png)
+
+**Caratteristiche delle Richieste POST**
+* Non possono essere memorizzate nei Preferiti del Browser
+* Non ci sono limiti der dati che possono essere trasferiti con la richiesta
+* La Risposta non viene mantenuta nella memoria locale del Browser
+* Non viene inserita nella memoria delle richieste effettuate dal Browser
