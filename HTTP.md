@@ -32,9 +32,14 @@ Web Browser --Request--> Web Server
 La **Richiesta** e' inoltrata dal Browser e indirizzata al Web Server
 
 La richiesta contiene 
-* l'identificazione della **risorsa**/documento mediante un formato chiamato URI (Uniform Resource Identifier)
+* l'identificazione della **risorsa**/documento mediante un formato chiamato URL (Uniform Resource Locator)
 * Il tipo di richiesta (**Method**)
+* Il corpo della richiesta (opzionale)
 
+### Che cos'è un URL
+Come abbiamo detto (e come ci dice il nome, Uniform Resource Locator), l'URL è uno degli elementi fondamentali del World Wide Web. Si tratta di una stringa alfanumerica, composta da un numero variabile di caratteri, che identifica in maniera certa e univoca una risorsa all'interno della Rete.
+
+### Tipi di richieste HTTP
 <table class="alt">
 <tbody><tr>
 <th>Request METHOD</th>
@@ -69,3 +74,17 @@ La richiesta contiene
 <td>Asks for a list of the HTTP methods to which the thing at the request URL can respond</td>
 </tr>
 </tbody></table>
+
+### GET
+`GET` è il tipo di metodo di richiesta HTTP più semplice; quello che il browser usa ogni volta che cliccate su un link o inserite una URL nella barra degli indirizzi. Richiede al server di trasmettere al client le informazioni identificate nella URL. Le informazioni lato server non dovrebbero essere modificate in risultato ad una richiesta GET. In questo senso, una richiesta GET è di sola lettura, ma certamente una volta che il Browser riceve le informazioni, è libero di compiere ogni operazione su di esse - ad esempio formattarle per visualizzarle.
+
+N.B. La richiesta di tipo GET **non** possiede corpo (body) ma solo intestazione (header)
+
+### POST
+`POST` viene utilizzato quando si desidera inviare dei dati insieme alla richiesta. 
+
+N.B. La richiesta di tipo POST **possiede** corpo (body) usato dal Browser per inviare dei dati al Server.
+
+Le richieste POST potrebbero causare l'elaborazione del corpo come un subordinato della URL a cui vi riferite.
+
+`POST /clients/` non dovrebbe causare la modifica della risorsa `/clients/` stessa, ma un documento la cui URL inizi con `/clients/`. Per esempio, potrebbe aggiungere un nuovo cliente all'elenco, con un id generato dal server `/clients/some-unique-id` e contenente i dati trasferiti nel corpo della richiesta.
