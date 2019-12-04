@@ -30,7 +30,7 @@ Questi sono generali e non specifici al protocollo HTTP.
 <tbody><tr><th>Method</th><th>Description</th></tr>
 <tr><td><strong>public void init(ServletConfig config)</strong></td><td> inizzializza il servlet. Viene invocato dal Servlet/Web Container una sola volta.</td></tr>
 <tr><td><strong>public void service(ServletRequest request,ServletResponse response)</strong></td><td> Viene invocato dal Web Container tutte le volte il Web Server riceve una richiesta ed e' usato per elaborare la richiesta e quindi fornire la risposta.</td></tr>
-<tr><td><strong>public void destroy()</strong></td><td> Viene invocato dal Web Container una sola volta quando il Servlet sta per essere eliminato</td></tr>
+<tr><td><strong>public void destroy()</strong></td><td> Viene invocato dal Web Container una sola volta quando il Servlet sta per essere eliminato.</td></tr>
 <tr><td><strong>public ServletConfig getServletConfig()</strong></td><td> restituisce L'Oggetto <b>ServletConfig</b>.</td></tr>
 <tr><td><strong>public String getServletInfo()</strong></td><td> restituisce informazioni relative al servlet come chi e' l'autore, copyright, versione etc.</td></tr>
 
@@ -41,28 +41,27 @@ Questi sono generali e non specifici al protocollo HTTP.
 import java.io.*;  
 import javax.servlet.*;  
   
-public class First implements Servlet{  
-ServletConfig config=null;  
+public class First implements Servlet {  
+  ServletConfig config=null;  
   
-public void init(ServletConfig config){  
-this.config=config;  
-System.out.println("servlet is initialized");  
-}  
+  public void init(ServletConfig config)  {  
+    this.config=config;  
+    System.out.println("servlet is initialized");  
+  }  
   
-public void service(ServletRequest req,ServletResponse res)  
-throws IOException,ServletException{  
+  public void service(ServletRequest req,ServletResponse res) throws IOException,ServletException {  
   
-res.setContentType("text/html");  
+    res.setContentType("text/html");  
   
-PrintWriter out=res.getWriter();  
-out.print("<html><body>");  
-out.print("<b>hello simple servlet</b>");  
-out.print("</body></html>");  
-  
-}  
-public void destroy(){System.out.println("servlet is destroyed");}  
-public ServletConfig getServletConfig(){return config;}  
-public String getServletInfo(){return "copyright 2007-1010";}  
+    PrintWriter out=res.getWriter();  
+    out.print("<html><body>");  
+    out.print("<b>hello simple servlet</b>");  
+    out.print("</body></html>");  
+  }  
+
+  public void destroy(){System.out.println("servlet is destroyed");}  
+  public ServletConfig getServletConfig(){return config;}  
+  public String getServletInfo(){return "copyright 2007-1010";}  
   
 }  
 ```
@@ -75,7 +74,7 @@ Questa e' la lista dei metodi implementati dalla classe:
 
 <ol class="points">
 <li><strong>public void init(ServletConfig config)</strong> initializza il servlet.</li>
-<li><strong>public abstract void service(ServletRequest request, ServletResponse response)</strong> Viene invocato dal Web Container tutte le volte il Web Server riceve una richiesta ed e' usato per elaborare la richiesta e quindi fornire la risposta. Questo Metodo e' <b>ASTRATTO</b> e dovra' essere implementato dalla classe che eredita la classe <b>GenericServlett</b></li>
+<li><strong>public abstract void service(ServletRequest request, ServletResponse response)</strong> Viene invocato dal Web Container tutte le volte il Web Server riceve una richiesta ed e' usato per elaborare la richiesta e quindi fornire la risposta. Questo Metodo e' <b>ASTRATTO</b> e dovra' essere implementato dalla classe che eredita la classe <b>GenericServlett</b>.</li>
 <li><strong>public void destroy()</strong> Viene invocato dal Web Container una sola volta quando il Servlet sta per essere eliminato.</li>
 <li><strong>public ServletConfig getServletConfig()</strong> restituisce L'Oggetto <b>ServletConfig</b>.</li>
 <li><strong>public String getServletInfo()</strong> restituisce informazioni relative al servlet come chi e' l'autore, copyright, versione etc.</li>
@@ -94,17 +93,16 @@ import java.io.*;
 import javax.servlet.*;  
   
 public class First extends GenericServlet{  
-public void service(ServletRequest req,ServletResponse res)  
-throws IOException,ServletException{  
+public void service(ServletRequest req,ServletResponse res) throws IOException,ServletException {  
   
-res.setContentType("text/html");  
+  res.setContentType("text/html");  
   
-PrintWriter out=res.getWriter();  
-out.print("<html><body>");  
-out.print("<b>hello generic servlet</b>");  
-out.print("</body></html>");  
+  PrintWriter out=res.getWriter();  
+  out.print("<html><body>");  
+  out.print("<b>hello generic servlet</b>");  
+  out.print("</body></html>");  
   
-}  
+  }  
 }  
 ```
 
