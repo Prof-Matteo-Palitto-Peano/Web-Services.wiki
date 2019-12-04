@@ -17,6 +17,8 @@ Per poter avviare un Servlet sara' necessario aggiungere un nuovo **Server** dal
 
 Per esempio potremmo usare **Tomcat** oppure **GlassFish**.
 
+[Istruzioni passo-passo](https://www.javatpoint.com/creating-servlet-in-netbeans-ide)
+
 # Servlet Application Programming Interface (API)
 Sono l'insieme delle classi e interfaccie che permettono al nostro programma Java (Servlet) di comunicare con il Web Server.
 
