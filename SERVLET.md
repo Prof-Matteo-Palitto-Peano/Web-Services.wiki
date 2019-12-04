@@ -1,4 +1,4 @@
-## Che cos'e' un Servlet
+# Che cos'e' un Servlet
 Il Servlet e' un programma scritto con il linguaggio di programmazione Java e che usa delle **estensioni** per poter dialogare con il Servlet-Container di un Web-Server.
 
 Il Servlet viene **inizializzato**, **avviato**, e eventualmente **stoppato** dal Web-Server tramite il Web-Container.
@@ -17,10 +17,10 @@ Per poter avviare un Servlet sara' necessario aggiungere un nuovo **Server** dal
 
 Per esempio potremmo usare **Tomcat** oppure **GlassFish**.
 
-## Servlet Application Programming Interface (API)
+# Servlet Application Programming Interface (API)
 Sono l'insieme delle classi e interfaccie che permettono al nostro programma Java (Servlet) di comunicare con il Web Server.
 
-### javax.servlet Package
+## javax.servlet Package
 Contiene quelle Classi e Interfaccie che permettono al Web/Servlet Container di gestire i Servlet, come per esempio inizializzare, eseguire e fermare l'esecuzione del Servlet.
 
 Questi sono generali e non specifici al protocollo HTTP.
@@ -36,5 +36,35 @@ Questi sono generali e non specifici al protocollo HTTP.
 
 </tbody></table>
 
-### javax.servlet.http Package
+#### Esempio di Servlet
+```java
+import java.io.*;  
+import javax.servlet.*;  
+  
+public class First implements Servlet{  
+ServletConfig config=null;  
+  
+public void init(ServletConfig config){  
+this.config=config;  
+System.out.println("servlet is initialized");  
+}  
+  
+public void service(ServletRequest req,ServletResponse res)  
+throws IOException,ServletException{  
+  
+res.setContentType("text/html");  
+  
+PrintWriter out=res.getWriter();  
+out.print("<html><body>");  
+out.print("<b>hello simple servlet</b>");  
+out.print("</body></html>");  
+  
+}  
+public void destroy(){System.out.println("servlet is destroyed");}  
+public ServletConfig getServletConfig(){return config;}  
+public String getServletInfo(){return "copyright 2007-1010";}  
+  
+}  
+```
+## javax.servlet.http Package
 Contiene quelle Classi e Interfaccie per ricevere una Richiesta e inviare una risposta con il Protocollo HTTP.
