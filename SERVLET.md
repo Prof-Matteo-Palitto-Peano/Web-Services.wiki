@@ -110,3 +110,41 @@ out.print("</body></html>");
 
 ## javax.servlet.http Package
 Contiene quelle Classi e Interfaccie per ricevere una Richiesta e inviare una risposta con il Protocollo HTTP.
+
+## HttpServlet class
+
+Questa e' la lista dei metodi implementati dalla classe:
+
+<ol class="points">
+<li><strong>public void service(ServletRequest req,ServletResponse res)</strong> dispatches the request to the protected service method by converting the request and response object into http type.</li>
+<li><strong>protected void service(HttpServletRequest req, HttpServletResponse res)</strong> receives the request from the service method, and dispatches the request to the doXXX() method depending on the incoming http request type.</li>
+<li><strong>protected void doGet(HttpServletRequest req, HttpServletResponse res)</strong> handles the GET request. It is invoked by the web container.</li>
+<li><strong>protected void doPost(HttpServletRequest req, HttpServletResponse res)</strong> handles the POST request. It is invoked by the web container.</li>
+<li><strong>protected void doHead(HttpServletRequest req, HttpServletResponse res)</strong> handles the HEAD request. It is invoked by the web container.</li>
+<li><strong>protected void doOptions(HttpServletRequest req, HttpServletResponse res)</strong> handles the OPTIONS request. It is invoked by the web container.</li>
+<li><strong>protected void doPut(HttpServletRequest req, HttpServletResponse res)</strong> handles the PUT request. It is invoked by the web container.</li>
+<li><strong>protected void doTrace(HttpServletRequest req, HttpServletResponse res)</strong> handles the TRACE request. It is invoked by the web container.</li>
+<li><strong>protected void doDelete(HttpServletRequest req, HttpServletResponse res)</strong> handles the DELETE request. It is invoked by the web container.</li>
+<li><strong>protected long getLastModified(HttpServletRequest req)</strong> returns the time when HttpServletRequest was last modified since midnight January 1, 1970 GMT.</li>
+</ol>
+
+### Esempio di Servlet creato estendendo la classe HttpServlet
+```java
+import javax.servlet.http.*;  
+import javax.servlet.*;  
+import java.io.*;  
+public class DemoServlet extends HttpServlet{  
+  public void doGet(HttpServletRequest req,HttpServletResponse res) throws ServletException,IOException  
+  {  
+    res.setContentType("text/html");//setting the content type  
+    PrintWriter pw=res.getWriter();//get the stream to write the data  
+  
+    //writing html in the stream  
+    pw.println("<html><body>");  
+    pw.println("Welcome to servlet");  
+    pw.println("</body></html>");  
+  
+    pw.close();//closing the stream  
+  }
+}  
+```
