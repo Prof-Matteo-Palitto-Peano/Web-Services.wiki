@@ -36,7 +36,7 @@ Questi sono generali e non specifici al protocollo HTTP.
 
 </tbody></table>
 
-#### Esempio di Servlet
+#### Esempio di Servlet che implementa l'interfaccia Servlet
 ```java
 import java.io.*;  
 import javax.servlet.*;  
@@ -87,6 +87,26 @@ Questa e' la lista dei metodi implementati dalla classe:
 <li><strong>public void log(String msg)</strong>  scrive il messaggio nel file log del servlet.</li>
 <li><strong>public void log(String msg,Throwable t)</strong> scrive il messaggio di spiegazione  nel file log del servlet insieme allo stack trace. </li>
 </ol>
+
+#### Esempio di Servlet che eredita la classe GenericServlet
+```java
+import java.io.*;  
+import javax.servlet.*;  
+  
+public class First extends GenericServlet{  
+public void service(ServletRequest req,ServletResponse res)  
+throws IOException,ServletException{  
+  
+res.setContentType("text/html");  
+  
+PrintWriter out=res.getWriter();  
+out.print("<html><body>");  
+out.print("<b>hello generic servlet</b>");  
+out.print("</body></html>");  
+  
+}  
+}  
+```
 
 ## javax.servlet.http Package
 Contiene quelle Classi e Interfaccie per ricevere una Richiesta e inviare una risposta con il Protocollo HTTP.
