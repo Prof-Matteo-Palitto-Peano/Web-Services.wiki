@@ -199,8 +199,8 @@ Per ognuno di questi oggetti sono associati dei metodi, per esempio consideriamo
 </tr>
 <tr>
 <td style="text-align:center;vertical-align:middle;">16</td>
-<td><p><b>String getParameter(String name)</b></p>
-<p style="background-color: orange;">Returns the value of a request parameter as a String, or null if the parameter does not exist.</p>
+<td><p><h1>String getParameter(String name)</h1></p>
+<p>Returns the value of a request parameter as a String, or null if the parameter does not exist.</p>
 </td>
 </tr>
 <tr>
