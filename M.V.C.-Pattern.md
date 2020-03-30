@@ -31,4 +31,27 @@ Funziona come un "man in the middle" tra View e Model.
 * Accede al **Model Layer** per memorizzare eventuali dati e/o per richiedere dati per soddisfare la richiesta ricevuta.
 * Finalmente inoltra la risposta al **Model View** per la visualizzazione della risposta.
 
-Il diagramma è rappresentato di seguito:
+![image](https://user-images.githubusercontent.com/56297329/77945284-b2f66180-72c0-11ea-8449-9a2f880ce6a3.png)
+
+## Vantaggi del modello MVC
+* Facile da mantenere
+* Facile da estendere
+* Facile da testare
+
+# Esempio di architettura MVC
+Un semplice esempio per la realizzazione di un modulo di autenticazione.
+
+![image](https://user-images.githubusercontent.com/56297329/77947016-8b54c880-72c3-11ea-964e-5b5e62cf4e3a.png)
+![image](https://user-images.githubusercontent.com/56297329/77947051-97d92100-72c3-11ea-97f8-b318e09bf09a.png)
+
+ 
+Il modulo, generato dal **View Layer** ,ha due variabili "email" e "password".
+
+Una volta che l'utente inserisce e-mail e password e fa clic su Invia, l'azione/richiesta viene passata al mvc_servlet dove i valori inseriti per e-mail e password vengono ricevuti sotto forma di parametri.
+
+Questo mvc_servlet costituisce il **controller**. 
+
+Qui in mvc_servlet la richiesta viene inviata all'oggetto bean che funge da **Model layer**. I valori di e-mail e password vengono quindi memorizzati per ulteriore uso.
+
+Il controller richiede quindi il valore dell'email e viene inviata al **View Layer** per generare la schermata di benvenuto.
+
