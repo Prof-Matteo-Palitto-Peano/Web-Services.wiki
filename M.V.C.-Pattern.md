@@ -55,3 +55,101 @@ Qui in mvc_servlet la richiesta viene inviata all'oggetto bean che funge da **Mo
 
 Il controller richiede quindi il valore dell'email e viene inviata al **View Layer** per generare la schermata di benvenuto.
 
+### Mvc_example.jsp - Il form che richiede l'inserimento dell'email e password
+```jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>MVC Guru Example</title>
+</head>
+<body>
+<form action="Mvc_servlet" method="POST">
+Email: <input type="text" name="email">
+<br />
+Password: <input type="text" name="password" />
+<input type="submit" value="Submit" />
+</form>
+</body>
+</html>
+```
+**Notate** che in realta', anche se questo e' un file di tipo JSP, non contiene nessuna istruzione JAVA e quindi potrebbe essere semplicemente un file di tipo HTML.
+
+La richiesta POST viene inviata al Web server quando il tasto SUBMIT viene premuto.
+
+### Mvc_servlet.java - Il Servlet che costituisce il Controller
+```
+package demotest;
+ 
+import java.io.IOException;
+ 
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+ 
+/**
+ * Servlet implementation class Mvc_servlet
+ */
+public class Mvc_servlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+        TestModel modelObj = new TestModel();
+   
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public Mvc_servlet() {
+        super();
+    }
+ 
+ 
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        // Il Controller riceve i valori di email e password sotto forma di parametri
+	String email=request.getParameter("email");  
+        String password=request.getParameter("password");
+        
+        // memorizza i dati ricevuti passandoli al Model
+        modelObj.setEmail(email);
+        modelObj.setPassword(password);
+
+        //Utilizza il Dispatcher per passare il valore dell'email al View Layer
+        //aggiungo l'attributo che chiamo gurubean il cui valore e' l'oggetto modelObj
+        request.setAttribute("gurubean",modelObj);
+        //invio la richiesta alla pagina "mvc_success.jsp"
+        RequestDispatcher rd=request.getRequestDispatcher("mvc_success.jsp");          
+        rd.forward(request, response); 
+	}
+ 
+}
+```
+### TestBean.java - La classe che costituisce il Model Layer
+
+```java
+package demotest;
+ 
+import java.io.Serializable;
+ 
+public class TestModek implements Serializable{
+	
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	private String email="null";
+	private String password="null";
+ 
+ 
+}
+```
