@@ -154,6 +154,13 @@ public class ModelExample implements Serializable{
  
 }
 ```
+**Nota**
+L'interfaccia **Serializable** viene comunemente utilizzata dai programmatori Java per creare oggetti **persistenti**. Normalmente infatti, un oggetto esiste fin tanto che la Java Virtual Machine (JVM) (ovvero la macchina virtuale tramite cui vengono eseguiti i programmi Java) è attiva.
+
+Il meccanismo di persistenza, attivato dalla serializzazione, permette invece di creare oggetti che esistono indipendentemente dal fatto che la JVM sia o meno in esecuzione. In altre parole, il processo di serializzazione consente di salvare in modo permanente (in un file) lo stato di un oggetto in una serie di byte e di poter ricostruire l'oggetto stesso sulla base delle informazioni contenute in quei byte (da cui deriva il nome).
+
+Visto che l'oggetto viene creato nel **Mvc_servlet** ma poi viene passato e usato nel **Mvc_success** JSP e' bene garantire la continuita' tra i due programmi della struttura dati rendendo l'oggetto **Serializable**.
+
 ### Mvc_success.jsp - seconda parte del View Layer
 Genera una semplice pagina che da il benvenuto all'utente
 ```jsp
