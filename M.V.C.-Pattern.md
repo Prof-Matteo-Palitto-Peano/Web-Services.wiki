@@ -55,7 +55,8 @@ Qui in mvc_servlet la richiesta viene inviata all'oggetto bean che funge da **Mo
 
 Il controller richiede quindi il valore dell'email e viene inviata al **View Layer** per generare la schermata di benvenuto.
 
-### Mvc_example.jsp - Il form che richiede l'inserimento dell'email e password
+### Mvc_example.jsp - prima parte del View Layer
+Il form che richiede l'inserimento dell'email e password 
 ```jsp
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
@@ -80,8 +81,8 @@ Password: <input type="text" name="password" />
 La richiesta POST viene inviata al Web server quando il tasto SUBMIT viene premuto.
 
 ### Mvc_servlet.java - Il Servlet che costituisce il Controller
-```
-package demotest;
+```java
+package mvc-example;
  
 import java.io.IOException;
  
@@ -126,14 +127,14 @@ public class Mvc_servlet extends HttpServlet {
  
 }
 ```
-### TestBean.java - La classe che costituisce il Model Layer
+### ModelExample.java - La classe che costituisce il Model Layer
 
 ```java
-package demotest;
+package mvc-example;
  
 import java.io.Serializable;
  
-public class TestModek implements Serializable{
+public class ModelExample implements Serializable{
 	
 	public String getEmail() {
 		return email;
@@ -152,4 +153,23 @@ public class TestModek implements Serializable{
  
  
 }
+```
+### Mvc_success.jsp - seconda parte del View Layer
+Genera una semplice pagina che da il benvenuto all'utente
+```jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+<%@ page import="mvc-example.ModelExample" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Guru Success</title>
+</head>
+<body>
+<%  
+ModelExample testguru=(ModelExample)request.getAttribute("gurubean");  
+out.print("Welcome, "+testguru.getEmail());  
+%>
+</body>
+</html>
 ```
