@@ -51,7 +51,7 @@ Una volta che l'utente inserisce e-mail e password e fa clic su Invia, l'azione/
 
 Questo mvc_servlet costituisce il **controller**. 
 
-Qui in mvc_servlet la richiesta viene inviata all'oggetto bean che funge da **Model layer**. I valori di e-mail e password vengono quindi memorizzati per ulteriore uso.
+Qui in mvc_servlet la richiesta viene inviata all'oggetto **modelObj** che funge da **Model layer**. I valori di e-mail e password vengono quindi memorizzati per ulteriore uso.
 
 Il controller richiede quindi il valore dell'email e viene inviata al **View Layer** per generare la schermata di benvenuto.
 
@@ -118,8 +118,8 @@ public class Mvc_servlet extends HttpServlet {
         modelObj.setPassword(password);
 
         //Utilizza il Dispatcher per passare il valore dell'email al View Layer
-        //aggiungo l'attributo che chiamo gurubean il cui valore e' l'oggetto modelObj
-        request.setAttribute("gurubean",modelObj);
+        //aggiungo l'attributo che chiamo modelParam il cui valore e' l'oggetto modelObj
+        request.setAttribute("modelAttr",modelObj);
         //invio la richiesta alla pagina "mvc_success.jsp"
         RequestDispatcher rd=request.getRequestDispatcher("mvc_success.jsp");          
         rd.forward(request, response); 
@@ -167,8 +167,8 @@ Genera una semplice pagina che da il benvenuto all'utente
 </head>
 <body>
 <%  
-ModelExample testguru=(ModelExample)request.getAttribute("gurubean");  
-out.print("Welcome, "+testguru.getEmail());  
+ModelExample user=(ModelExample)request.getAttribute("modelAttr");  
+out.print("Welcome, "+user.getEmail());  
 %>
 </body>
 </html>
